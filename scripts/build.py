@@ -35,7 +35,7 @@ OFFICE_STATUS = "Version 0.1 \u00b7 free and open source \u00b7 runs in Claude C
 OFFICE_INSTALL = f"claude plugin install axiom-office@{DATA['marketplace']}"
 OFFICE_CTA_NOTE = "Deploy Axiom runs discovery, writes your rules and sets up the team."
 CTA_TEXT = "Talk to Deploy Axiom"
-PARTS_INTRO = ("Eleven plugins for Claude Code: the Axiom Office, and ten that each have a Hermes Agent original. "
+PARTS_INTRO = ("Twelve plugins for Claude Code: the Axiom Office, and eleven that each have a Hermes Agent original. "
                "Each one installs on its own.")
 TAG_LEGEND = [
     ("skill", "Instructions Claude loads when the task matches. No code runs."),
@@ -63,8 +63,12 @@ def status(p):
     return "Directory: in review" if p["directory"] else "Install from GitHub"
 
 
+def plugin_path(p):
+    return p.get("path", f"claude-plugin/{p['folder']}")
+
+
 def readme_url(p):
-    return f"{GH}/{p['repo']}/blob/main/claude-plugin/{p['folder']}/README.md"
+    return f"{GH}/{p['repo']}/blob/main/{plugin_path(p)}/README.md"
 
 
 def repo_url(p):
@@ -72,7 +76,7 @@ def repo_url(p):
 
 
 def tree_url(p):
-    return f"{GH}/{p['repo']}/tree/main/claude-plugin/{p['folder']}"
+    return f"{GH}/{p['repo']}/tree/main/{plugin_path(p)}"
 
 
 # ---------------------------------------------------------------- marketplace
@@ -83,7 +87,7 @@ def build_marketplace():
             "name": name,
             "displayName": p["display"],
             "source": {"source": "git-subdir", "url": f"https://github.com/percyhendrux123-prog/{p['repo']}.git",
-                       "path": f"claude-plugin/{p['folder']}", "ref": "main"},
+                       "path": plugin_path(p), "ref": "main"},
             "description": p["entry_description"],
             "homepage": repo_url(p),
             "license": "MIT",
@@ -93,7 +97,7 @@ def build_marketplace():
     doc = {
         "name": MP,
         "owner": {"name": "Deploy Axiom", "url": SITE},
-        "metadata": {"description": "Plugins for Claude Code from Deploy Axiom: the Axiom Office and ten plugins that each have a Hermes Agent original."},
+        "metadata": {"description": "Plugins for Claude Code from Deploy Axiom: the Axiom Office and eleven plugins that each have a Hermes Agent original."},
         "plugins": entries,
     }
     (ROOT / ".claude-plugin" / "marketplace.json").write_text(json.dumps(doc, indent=2) + "\n")

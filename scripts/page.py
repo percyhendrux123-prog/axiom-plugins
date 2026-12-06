@@ -229,8 +229,8 @@ def build_page(ctx):
     D = ctx["data"]
     SITE = ctx["site"]
     desc = (f"{ctx['h1']}: {ctx['lede']} Version 0.1, free and open source (MIT). "
-            f"Eleven plugins for Claude Code that install from GitHub.")
-    og_alt = "The Agent With The Axiom Tattoo: a braille caduceus and the Deploy Axiom mark. Axiom Office for Claude, 11 plugins."
+            f"Twelve plugins for Claude Code that install from GitHub.")
+    og_alt = "The Agent With The Axiom Tattoo: a braille caduceus and the Deploy Axiom mark. Axiom Office for Claude, 12 plugins."
     n = 0
     sheets = []
     for g in D["groups"]:

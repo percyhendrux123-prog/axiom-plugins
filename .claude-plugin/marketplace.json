@@ -5,7 +5,7 @@
     "url": "https://deployaxiom.com"
   },
   "metadata": {
-    "description": "Plugins for Claude Code from Deploy Axiom: the Axiom Office and ten plugins that each have a Hermes Agent original."
+    "description": "Plugins for Claude Code from Deploy Axiom: the Axiom Office and eleven plugins that each have a Hermes Agent original."
   },
   "plugins": [
     {
@@ -24,6 +24,25 @@
       "tags": [
         "messaging",
         "consent",
+        "hooks"
+      ]
+    },
+    {
+      "name": "axiom-send-lock",
+      "displayName": "Send-Lock",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/percyhendrux123-prog/send-lock-kit.git",
+        "path": "plugins/send-lock",
+        "ref": "main"
+      },
+      "description": "Default-deny check on every tool call before it runs: sends, uploads, pushes, MCP and unknown tools are blocked. Fails closed on crash or timeout. Not a sandbox.",
+      "homepage": "https://github.com/percyhendrux123-prog/send-lock-kit",
+      "license": "MIT",
+      "category": "owner-controls",
+      "tags": [
+        "guardrails",
+        "outbound",
         "hooks"
       ]
     },

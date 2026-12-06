@@ -18,7 +18,7 @@ claude plugin install axiom-office@deploy-axiom
 
 ## The plugins
 
-Eleven plugins for Claude Code: the Axiom Office, and ten that each have a Hermes Agent original. Each one installs on its own.
+Twelve plugins for Claude Code: the Axiom Office, and eleven that each have a Hermes Agent original. Each one installs on its own.
 
 Add the whole catalog once, then install any part by name:
 
@@ -57,6 +57,19 @@ Checks outbound messaging calls against your own rules (STOP, consent, quiet hou
 
 ```
 claude plugin install axiom-gatekeeper@deploy-axiom
+```
+
+### Send-Lock (`axiom-send-lock`)
+
+Checks every tool call against a short allowlist before it runs and blocks the rest: sends, uploads, pushes, MCP tools and anything unknown. If the check crashes or times out, the call is blocked. A disabled hook can't block, and it is not a sandbox.
+
+- Mechanism: hook
+- Install from GitHub
+- Hermes Agent original: [send-lock-kit](https://github.com/percyhendrux123-prog/send-lock-kit)
+- [Repository folder](https://github.com/percyhendrux123-prog/send-lock-kit/tree/main/plugins/send-lock) · [README](https://github.com/percyhendrux123-prog/send-lock-kit/blob/main/plugins/send-lock/README.md)
+
+```
+claude plugin install axiom-send-lock@deploy-axiom
 ```
 
 ### Standing (`axiom-standing`)

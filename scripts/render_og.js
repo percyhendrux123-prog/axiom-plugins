@@ -27,7 +27,7 @@ h1{position:absolute;left:80px;top:274px;margin:0;font:700 56px/1.18 Cinzel,seri
 <img class="cad" src="${U("docs/assets/caduceus.svg")}">
 <div class="rule"></div>
 <h1>The Agent With<br>The Axiom Tattoo</h1>
-<div class="sub">Axiom Office for Claude \u00b7 11 plugins</div>
+<div class="sub">Axiom Office for Claude \u00b7 12 plugins</div>
 <div class="line"></div>
 <div class="foot">DEPLOY AXIOM</div>
 </div>`;

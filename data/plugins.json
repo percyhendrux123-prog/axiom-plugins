@@ -3,7 +3,7 @@
   "catalog_repo": "percyhendrux123-prog/axiom-plugins",
   "groups": [
     {"id": "the-office", "title": "The Office", "plugins": ["axiom-office"]},
-    {"id": "owner-controls", "title": "Owner controls", "plugins": ["axiom-gatekeeper", "axiom-standing", "axiom-tripwire", "axiom-run-receipts", "axiom-declines"]},
+    {"id": "owner-controls", "title": "Owner controls", "plugins": ["axiom-gatekeeper", "axiom-send-lock", "axiom-standing", "axiom-tripwire", "axiom-run-receipts", "axiom-declines"]},
     {"id": "working-style", "title": "Working style", "plugins": ["axiom-axioma", "axiom-chiron", "axiom-agent"]},
     {"id": "fitness", "title": "Fitness", "plugins": ["axiom-coach", "axiom-coach-lite"]}
   ],
@@ -15,6 +15,14 @@
       "rule": "I want my rules checked before an agent texts anyone.",
       "entry_description": "Checks outbound messaging tool calls against your own rules before they run, and holds or denies the call when a check fails.",
       "tags": ["messaging", "consent", "hooks"]
+    },
+    "axiom-send-lock": {
+      "display": "Send-Lock", "repo": "send-lock-kit", "folder": "send-lock", "path": "plugins/send-lock", "icon": "send-lock.png",
+      "mechanism": "hook", "directory": false,
+      "blurb": "Checks every tool call against a short allowlist before it runs and blocks the rest: sends, uploads, pushes, MCP tools and anything unknown. If the check crashes or times out, the call is blocked. A disabled hook can't block, and it is not a sandbox.",
+      "rule": "Nothing leaves unless it is on the list.",
+      "entry_description": "Default-deny check on every tool call before it runs: sends, uploads, pushes, MCP and unknown tools are blocked. Fails closed on crash or timeout. Not a sandbox.",
+      "tags": ["guardrails", "outbound", "hooks"]
     },
     "axiom-standing": {
       "display": "Standing", "repo": "hermes-standing", "folder": "standing", "icon": "standing.png",
