@@ -1,0 +1,149 @@
+{
+  "name": "deploy-axiom",
+  "description": "Deploy Axiom plugins for Grok Build.",
+  "owner": {
+    "name": "Deploy Axiom"
+  },
+  "plugins": [
+    {
+      "name": "axiom-shield",
+      "description": "Shield M1/M2 tool-call checks only; no pinning, approval prompts or streaming reply protection.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/axiom-shield.git",
+        "path": "claude-plugin/shield",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-send-lock",
+      "description": "Default-deny kit tool policy. Covers supported Grok tools; not an OS sandbox.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/send-lock-kit.git",
+        "path": "plugins/send-lock",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-wet-paint",
+      "description": "Local synthetic demo, tracing and ledger verification. Not an outbound guard.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/caution-wet-paint.git",
+        "path": "claude-plugin/wet-paint",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-gatekeeper",
+      "description": "Fail-closed consent and messaging checks for supported sends; holds are hard denials.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-gatekeeper.git",
+        "path": "claude-plugin/gatekeeper",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-standing",
+      "description": "Compatibility guide only; no Standing proof tools, trust ledger or approval enforcement on Grok.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-standing.git",
+        "path": "claude-plugin/standing",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-tripwire",
+      "description": "Private metadata-only log of Grok PermissionDenied events; not comprehensive refusal coverage.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-tripwire.git",
+        "path": "claude-plugin/tripwire",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-axioma",
+      "description": "Compatibility guide only; no native transcript colors or approval cards on Grok.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-axioma.git",
+        "path": "claude-plugin/axioma",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-agent",
+      "description": "Axiom Doctrine and read-only Grok inventory guidance. No enforcement.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-axiom-agent.git",
+        "path": "claude-plugin/axiom-agent",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-run-receipts",
+      "description": "Private lifecycle receipts from Grok hook metadata; never stores arguments, results or text.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-run-receipts.git",
+        "path": "claude-plugin/run-receipts",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-declines",
+      "description": "Compatibility guide only; no persistent permission-decline matching on Grok.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-declines.git",
+        "path": "claude-plugin/declines",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-chiron",
+      "description": "Opt-in coaching skill; no automatic per-turn level advice or approval gate on Grok.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-chiron.git",
+        "path": "claude-plugin/chiron",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-coach",
+      "description": "Written rules for the three Lite calculators, with the health questions first.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-axiom-coach.git",
+        "path": "claude-plugin/coach",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-coach-full",
+      "description": "Coach app connector workflows and written Lite calculators. External connector not bundled.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-axiom-coach.git",
+        "path": "claude-plugin/coach-full",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-coach-lite",
+      "description": "Three local Lite calculators over stdio. No network or saved inputs.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-axiom-coach.git",
+        "path": "claude-plugin/lite",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    }
+  ]
+}

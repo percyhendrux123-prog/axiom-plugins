@@ -16,6 +16,10 @@ claude plugin install axiom-office@deploy-axiom
 
 [Talk to Deploy Axiom](https://deployaxiom.com). Deploy Axiom runs discovery, writes your rules and sets up the team.
 
+## Grok Build (Terminal UI)
+
+See [Wave 1 parity and verification](GROK-WAVE-1.md) for the native catalog and each plugin's Grok limits. If any SHA is all zeros, this is a draft catalog: do not install from it until the public pins are filled and host verification passes.
+
 ## The plugins
 
 Twelve plugins for Claude Code: the Axiom Office, and eleven that each have a Hermes Agent original. Each one installs on its own.
