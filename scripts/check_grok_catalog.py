@@ -23,15 +23,17 @@ def validate(catalog, *, draft=False):
             raise ValueError(f'duplicate or invalid plugin name: {name}')
         seen.add(name)
         source = entry['source']
-        if set(source) != {'source', 'url', 'path', 'sha'} or source['source'] != 'url':
-            raise ValueError(f'{name}: expected remote source, URL, path and pin')
+        required = {'source', 'url', 'sha'}
+        if set(source) not in (required, required | {'path'}) or source['source'] != 'url':
+            raise ValueError(f'{name}: expected remote source, URL and pin with optional subpath')
         url = urlparse(source['url'])
         if (url.scheme != 'https' or url.netloc != 'github.com' or url.query or url.fragment or
                 not re.fullmatch(r'/percyhendrux123-prog/[a-z0-9-]+\.git', url.path)):
             raise ValueError(f'{name}: expected canonical public GitHub URL')
-        path = PurePosixPath(source['path'])
-        if path.is_absolute() or '..' in path.parts or not path.parts or str(path) != source['path']:
-            raise ValueError(f'{name}: expected canonical plugin-relative path')
+        if 'path' in source:
+            path = PurePosixPath(source['path'])
+            if path.is_absolute() or '..' in path.parts or not path.parts or str(path) != source['path']:
+                raise ValueError(f'{name}: expected canonical plugin-relative path (omit for repo root)')
         sha = source['sha']
         if not re.fullmatch(r'[0-9a-f]{40}', sha) or (sha == PLACEHOLDER and not draft):
             raise ValueError(f'{name}: fill the full public commit pin before release')

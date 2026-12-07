@@ -18,7 +18,7 @@ claude plugin install axiom-office@deploy-axiom
 
 ## Grok Build (Terminal UI)
 
-See [Wave 1 parity and verification](GROK-WAVE-1.md) for the native catalog and each plugin's Grok limits. If any SHA is all zeros, this is a draft catalog: do not install from it until the public pins are filled and host verification passes.
+See [Wave 1 parity and verification](GROK-WAVE-1.md) and [Wave 2 parity and verification](GROK-WAVE-2.md) for the native catalog and each plugin's Grok limits. If any SHA is all zeros, this is a draft catalog: do not install from it until the public pins are filled and host verification passes.
 
 ## The plugins
 

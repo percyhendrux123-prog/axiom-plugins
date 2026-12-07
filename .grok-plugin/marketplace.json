@@ -144,6 +144,52 @@
         "path": "claude-plugin/lite",
         "sha": "0000000000000000000000000000000000000000"
       }
+    },
+    {
+      "name": "axiom-expect",
+      "description": "Opt-in local file outcome observer. No permission, send, or skill-edit enforcement.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-expect.git",
+        "path": "claude-plugin/expect",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-safe-tools",
+      "description": "Guide to eight browser safety tools. Private inputs stay out of Grok.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/axiom-safe-tools.git",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "axiom-handydandy",
+      "description": "Manual structured handoff for a fresh Grok session. No automatic notices or session reset.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/hermes-handydandy.git",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "escalation-desk",
+      "description": "Local, read-only review of proposed action types. No dispatcher, sends, or approvals.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/escalation-desk.git",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "mcpc-inspect",
+      "description": "Human-run schema inspection for a known local Apify mcpc session. No shell execution or proxy.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/percyhendrux123-prog/mcpc.git",
+        "sha": "0000000000000000000000000000000000000000"
+      }
     }
   ]
 }

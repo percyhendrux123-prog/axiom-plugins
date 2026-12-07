@@ -16,6 +16,13 @@ EXPECTED = {
     'axiom-run-receipts': ('SessionStart', 'SessionEnd', 'PostToolUse', 'PostToolUseFailure', 'Stop', 'StopFailure'),
     'axiom-declines': (), 'axiom-chiron': (), 'axiom-coach': (), 'axiom-coach-full': (), 'axiom-coach-lite': (),
 }
+WAVE_TWO = {
+    'axiom-safe-tools': 'axiom-safe-tools',
+    'axiom-handydandy': 'hermes-handydandy',
+    'escalation-desk': 'escalation-desk',
+    'mcpc-inspect': 'mcpc',
+}
+EXPECT_PORT = 'axiom-expect'
 CATALOG = json.loads((ROOT / '.grok-plugin/marketplace.json').read_text())
 
 
@@ -23,6 +30,20 @@ class Catalog(unittest.TestCase):
     def test_wave_one_inventory(self):
         self.assertEqual(validate(CATALOG, draft=True), len(CATALOG['plugins']))
         self.assertTrue(set(EXPECTED) <= {p['name'] for p in CATALOG['plugins']})
+
+    def test_wave_two_inventory(self):
+        entries = {p['name']: p['source'] for p in CATALOG['plugins']}
+        self.assertEqual(entries.keys(), EXPECTED.keys() | WAVE_TWO.keys() | {EXPECT_PORT})
+        for name, repo in WAVE_TWO.items():
+            self.assertEqual(entries[name]['url'].rsplit('/', 1)[-1], repo + '.git')
+            self.assertNotIn('path', entries[name], 'Wave 2 packages install from repo root')
+        self.assertEqual(entries[EXPECT_PORT]['url'].rsplit('/', 1)[-1], 'hermes-expect.git')
+        self.assertEqual(entries[EXPECT_PORT]['path'], 'claude-plugin/expect')
+
+    def test_native_catalog_supports_omitted_path_for_repo_root(self):
+        data = deepcopy(CATALOG)
+        data['plugins'][0]['source'].pop('path')
+        self.assertEqual(validate(data, draft=True), len(data['plugins']))
 
     def test_draft_placeholders_are_never_release_pins(self):
         data = deepcopy(CATALOG)
@@ -40,7 +61,8 @@ class Catalog(unittest.TestCase):
             validate(data)
 
     def test_uncanonical_paths_duplicate_ids_and_short_pins_fail(self):
-        for field, value in [('path', '../escape'), ('path', '/abs'), ('sha', 'a'*39), ('sha', 'A'*40)]:
+        for field, value in [('path', '../escape'), ('path', '/abs'), ('path', '.'), ('path', ''),
+                             ('sha', 'a'*39), ('sha', 'A'*40)]:
             with self.subTest(field=field, value=value):
                 data = deepcopy(CATALOG)
                 data['plugins'][0]['source'][field] = value
@@ -55,7 +77,7 @@ class Catalog(unittest.TestCase):
 def test_install_roots(loader):
     for entry in CATALOG['plugins']:
         name = entry['name']
-        if name not in EXPECTED:
+        if name not in (EXPECTED.keys() | WAVE_TWO.keys() | {EXPECT_PORT}):
             continue
         if loader is None:
             break
@@ -63,21 +85,29 @@ def test_install_roots(loader):
         repo = source['url'].rsplit('/', 1)[-1].removesuffix('.git')
         if repo == 'axiom-shield' and (loader / 'axiom-shield-public').is_dir():
             repo = 'axiom-shield-public'  # appbuilder's authorized public baseline checkout
-        plugin = loader / repo / source['path']
+        plugin = loader / repo / source.get('path', '')
 
         def assert_port(self, p=plugin, n=name):
             info = json.loads((p / '.grok-plugin/plugin.json').read_text())
             self.assertEqual(info['name'], n)
             self.assertTrue(info['description'])
-            config = p / info['hooks']
-            hooks = json.loads(config.read_text())['hooks']
-            self.assertEqual(set(hooks), set(EXPECTED[n]))
+            if n in WAVE_TWO:
+                self.assertNotIn('hooks', info)  # no represented interception or delivery coverage
+                hooks = {}
+            else:
+                config = p / info['hooks']
+                hooks = json.loads(config.read_text())['hooks']
+                self.assertEqual(set(hooks), ({'PreToolUse', 'PostToolUse'} if n == EXPECT_PORT
+                                              else set(EXPECTED[n])))
             for event, groups in hooks.items():
                 [group] = groups
-                self.assertNotIn('matcher', group)
+                if n == EXPECT_PORT:
+                    self.assertEqual(group['matcher'], '^search_replace$')
+                else:
+                    self.assertNotIn('matcher', group)
                 [handler] = group['hooks']
                 self.assertEqual(handler['type'], 'command')
-                self.assertIs(handler.get('failClosed', False), event == 'PreToolUse')
+                self.assertIs(handler.get('failClosed', False), event == 'PreToolUse' and n != EXPECT_PORT)
                 executable = config.parent / handler['command']
                 self.assertTrue(executable.is_file())
                 self.assertTrue(executable.stat().st_mode & 0o100)
@@ -86,8 +116,8 @@ def test_install_roots(loader):
                 self.assertTrue(skills)
                 for skill in skills:
                     self.assertTrue(skill.read_text().startswith('---\nname: '))
-            if n == 'axiom-coach-lite':
-                self.assertEqual(set(info['mcpServers']), {'axiom-coach-lite'})
+            if n in ('axiom-coach-lite', 'escalation-desk'):
+                self.assertEqual(set(info['mcpServers']), {n})
             else:
                 self.assertNotIn('mcpServers', info)
 
