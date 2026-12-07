@@ -12,7 +12,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/axiom-shield.git",
         "path": "claude-plugin/shield",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "a29259a9c794c9b0d65d51f60378d0738a84c043"
       }
     },
     {
@@ -22,7 +22,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/send-lock-kit.git",
         "path": "plugins/send-lock",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "72da75952b56ca267d5d76e707f8c09aecbe8238"
       }
     },
     {
@@ -32,7 +32,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/caution-wet-paint.git",
         "path": "claude-plugin/wet-paint",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "0e9e367ab973e6f94827556b526980944057e508"
       }
     },
     {
@@ -42,7 +42,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-gatekeeper.git",
         "path": "claude-plugin/gatekeeper",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "00e98f920daec1487af2af6236c39f9a02321c4f"
       }
     },
     {
@@ -52,7 +52,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-standing.git",
         "path": "claude-plugin/standing",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "e0485d0e826fab7d47ef648992b807a74da49904"
       }
     },
     {
@@ -62,7 +62,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-tripwire.git",
         "path": "claude-plugin/tripwire",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "9a75d277a0aaab7397e04c6b747462510b4e7299"
       }
     },
     {
@@ -72,7 +72,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-axioma.git",
         "path": "claude-plugin/axioma",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "eb68671c442c238155a1d446f52262a033873b7e"
       }
     },
     {
@@ -82,7 +82,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-axiom-agent.git",
         "path": "claude-plugin/axiom-agent",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "9c3747edaab9b4a0c69729053a7160d22163cd9b"
       }
     },
     {
@@ -92,7 +92,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-run-receipts.git",
         "path": "claude-plugin/run-receipts",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "d1cc9ac3d844c7e1267214fe5bd0497ca34b9036"
       }
     },
     {
@@ -102,7 +102,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-declines.git",
         "path": "claude-plugin/declines",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "c678c823759645f410c0b8feca3cdaddf5bdbcc5"
       }
     },
     {
@@ -112,7 +112,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-chiron.git",
         "path": "claude-plugin/chiron",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "6f14a185ee8c43ab88dba72bd82360ab68dee909"
       }
     },
     {
@@ -122,7 +122,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-axiom-coach.git",
         "path": "claude-plugin/coach",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "4413efa012c04a22e20ecaec05e3257772ee0b9c"
       }
     },
     {
@@ -132,7 +132,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-axiom-coach.git",
         "path": "claude-plugin/coach-full",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "4413efa012c04a22e20ecaec05e3257772ee0b9c"
       }
     },
     {
@@ -142,7 +142,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-axiom-coach.git",
         "path": "claude-plugin/lite",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "4413efa012c04a22e20ecaec05e3257772ee0b9c"
       }
     },
     {
@@ -152,7 +152,7 @@
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-expect.git",
         "path": "claude-plugin/expect",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "fcc77557e54a6164c3b71bf366754acf9c61ea2e"
       }
     },
     {
@@ -161,7 +161,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/axiom-safe-tools.git",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "5a0758810d3c5806fe1bcb0e5464fa216838262f"
       }
     },
     {
@@ -170,7 +170,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-handydandy.git",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "5c54086d78906738a8ce203704901ac1525da696"
       }
     },
     {
@@ -179,7 +179,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/escalation-desk.git",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "4598a85af9bb040f59f5949190405c0830e2a35f"
       }
     },
     {
@@ -188,7 +188,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/mcpc.git",
-        "sha": "0000000000000000000000000000000000000000"
+        "sha": "843eff7bb2a96195af1fa16b8d3ded3d54712362"
       }
     }
   ]
