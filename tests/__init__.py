@@ -1,0 +1,1 @@
+"""Offline catalog checks; package marker for default unittest discovery."""

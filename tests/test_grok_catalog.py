@@ -1,6 +1,7 @@
 """Draft/release pin checks and staged install-root parity (no network)."""
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import sys
 import unittest
@@ -73,59 +74,57 @@ class Catalog(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'duplicate'):
             validate(data, draft=True)
 
+    def test_install_roots(self):
+        explicit = os.environ.get('AXIOM_GROK_CHECKOUTS')
+        checkouts = Path(explicit) if explicit else ROOT.parent
+        for entry in CATALOG['plugins']:
+            name, source = entry['name'], entry['source']
+            with self.subTest(plugin=name):
+                repo = source['url'].rsplit('/', 1)[-1].removesuffix('.git')
+                if repo == 'axiom-shield' and (checkouts / 'axiom-shield-public').is_dir():
+                    repo = 'axiom-shield-public'
+                checkout = checkouts / repo
+                if not explicit and not checkout.is_dir():
+                    self.skipTest(f'no staged checkout for {repo}; set AXIOM_GROK_CHECKOUTS')
+                self.assert_install_root(checkout / source.get('path', ''), name)
 
-def test_install_roots(loader):
-    for entry in CATALOG['plugins']:
-        name = entry['name']
-        if name not in (EXPECTED.keys() | WAVE_TWO.keys() | {EXPECT_PORT}):
-            continue
-        if loader is None:
-            break
-        source = entry['source']
-        repo = source['url'].rsplit('/', 1)[-1].removesuffix('.git')
-        if repo == 'axiom-shield' and (loader / 'axiom-shield-public').is_dir():
-            repo = 'axiom-shield-public'  # appbuilder's authorized public baseline checkout
-        plugin = loader / repo / source.get('path', '')
-
-        def assert_port(self, p=plugin, n=name):
-            info = json.loads((p / '.grok-plugin/plugin.json').read_text())
-            self.assertEqual(info['name'], n)
-            self.assertTrue(info['description'])
-            if n in WAVE_TWO:
-                self.assertNotIn('hooks', info)  # no represented interception or delivery coverage
-                hooks = {}
+    def assert_install_root(self, p, n):
+        info = json.loads((p / '.grok-plugin/plugin.json').read_text())
+        self.assertEqual(info['name'], n)
+        self.assertTrue(info['description'])
+        if n in WAVE_TWO:
+            self.assertNotIn('hooks', info)  # no represented interception or delivery coverage
+            hooks = {}
+        else:
+            config = p / info['hooks']
+            hooks = json.loads(config.read_text())['hooks']
+            self.assertEqual(set(hooks), ({'PreToolUse', 'PostToolUse'} if n == EXPECT_PORT
+                                          else set(EXPECTED[n])))
+        for event, groups in hooks.items():
+            [group] = groups
+            if n == EXPECT_PORT:
+                self.assertEqual(group['matcher'], '^search_replace$')
             else:
-                config = p / info['hooks']
-                hooks = json.loads(config.read_text())['hooks']
-                self.assertEqual(set(hooks), ({'PreToolUse', 'PostToolUse'} if n == EXPECT_PORT
-                                              else set(EXPECTED[n])))
-            for event, groups in hooks.items():
-                [group] = groups
-                if n == EXPECT_PORT:
-                    self.assertEqual(group['matcher'], '^search_replace$')
-                else:
-                    self.assertNotIn('matcher', group)
-                [handler] = group['hooks']
-                self.assertEqual(handler['type'], 'command')
-                self.assertIs(handler.get('failClosed', False), event == 'PreToolUse' and n != EXPECT_PORT)
-                executable = config.parent / handler['command']
-                self.assertTrue(executable.is_file())
-                self.assertTrue(executable.stat().st_mode & 0o100)
-            if not hooks or 'skills' in info:
-                skills = list((p / info['skills']).glob('*/SKILL.md'))
-                self.assertTrue(skills)
-                for skill in skills:
-                    self.assertTrue(skill.read_text().startswith('---\nname: '))
-            if n in ('axiom-coach-lite', 'escalation-desk'):
-                self.assertEqual(set(info['mcpServers']), {n})
-            else:
-                self.assertNotIn('mcpServers', info)
-
-        setattr(Catalog, 'test_port_' + name.replace('-', '_'), assert_port)
+                self.assertNotIn('matcher', group)
+            [handler] = group['hooks']
+            self.assertEqual(handler['type'], 'command')
+            self.assertIs(handler.get('failClosed', False), event == 'PreToolUse' and n != EXPECT_PORT)
+            executable = config.parent / handler['command']
+            self.assertTrue(executable.is_file())
+            self.assertTrue(executable.stat().st_mode & 0o100)
+        if not hooks or 'skills' in info:
+            skills = list((p / info['skills']).glob('*/SKILL.md'))
+            self.assertTrue(skills)
+            for skill in skills:
+                self.assertTrue(skill.read_text().startswith('---\nname: '))
+        if n in ('axiom-coach-lite', 'escalation-desk'):
+            self.assertEqual(set(info['mcpServers']), {n})
+        else:
+            self.assertNotIn('mcpServers', info)
 
 
 if __name__ == '__main__':
     if len(sys.argv) >= 3 and sys.argv[1] == '--checkouts':
-        test_install_roots(Path(sys.argv[2]))
+        os.environ['AXIOM_GROK_CHECKOUTS'] = sys.argv[2]
         del sys.argv[1:3]
     unittest.main()
