@@ -19,9 +19,9 @@ This is the native side of the Wave 1 ports. A matching event name is not behavi
 | `hermes-axiom-coach/claude-plugin/coach-full` | Works natively (skills) | No Claude hooks; ported setup and connector workflow skills. |
 | `hermes-axiom-coach/claude-plugin/lite` | Needed shim | `session.start` / `tool.call` tool registration and dispatch → local MCP `tools/list` / `tools/call`. |
 
-## Before release
+## Before you rely on it
 
-This catalog uses **draft all-zero SHA placeholders**. AXIOM must export `grok-port`, verify on the real Grok Build 1.0.52, and fill each `source.sha` with the exact full commit deployed to the public source. The three Coach entries share one repo pin. Validate with `python3 scripts/check_grok_catalog.py` (strict by default); `--draft` is for local staging only. A passing format check does not prove a ref is public. After publication, verify a marketplace install in a clean temporary home. No upstream marketplace submission is part of this work.
+Each `source.sha` in this catalog is a full commit on the plugin's public repository. The three Coach entries share one repo pin. Validate with `python3 scripts/check_grok_catalog.py` (strict by default); `--draft` is for local staging only. A passing format check does not prove a ref is public. These notes do not record a marketplace install on a real Grok Build, so treat host behavior as unverified until you check it. No upstream marketplace submission is part of this work.
 
 Use scratch installations and synthetic calls. First inspect each root in the real CLI: confirm only native event entries, enabled/trusted status, handler launch, `skills`/`commands` overrides, and Lite's MCP discovery. Then exercise both an allowed local action and a blocked fake send for Send-Lock and Gatekeeper, plus missing handler/crash/timeout, truncation and an unknown call. For Shield, exercise a recognized untrusted source followed by a fake send, or egress of a synthetic scanner canary. A clean ordinary send is not a Shield positive control. For Wet Paint, use the synthetic demo, verify, and an unsafe/missing trace; it is not a fake-send veto. A hook listed but not dispatched (disabled, untrusted, bypassed, or on another host surface) provides no veto.
 

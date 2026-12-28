@@ -189,13 +189,13 @@
         "path": "claude-plugin/coach",
         "ref": "main"
       },
-      "description": "Skills for the open coach app's connector (coach desk, self-serve plan, connect, deploy) and the Lite calculators as written rules. Skills only.",
+      "description": "The three Lite fitness calculators (training split, daily macros, cardio calories) as written step-by-step rules, with the health questions asked first. Skills only.",
       "homepage": "https://github.com/percyhendrux123-prog/hermes-axiom-coach",
       "license": "MIT",
       "category": "fitness",
       "tags": [
-        "coaching",
         "fitness",
+        "calculators",
         "skills"
       ]
     },

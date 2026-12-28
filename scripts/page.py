@@ -324,7 +324,7 @@ def build_page(ctx):
           <div class="term-head"><span class="term-t">axiom office \u00b7 demo</span><span class="term-s"><span class="spin" aria-hidden="true"></span><span class="term-state">ready</span></span></div>
           <div class="console-wrap">{console_html()}<p class="hint" aria-hidden="true">Press Run the demo. About twelve seconds, simulated.</p></div>
           {ledger_html()}
-          <p class="term-note">Simulated rows, shaped like Tripwire and Run Receipts lines (those are separate plugins; the Office itself writes nothing to disk). The words are from their READMEs. Nothing here is a real send.</p>
+          <p class="term-note">Simulated rows, shaped like Tripwire and Run Receipts lines (those are separate plugins; the Office pane itself writes nothing to disk). The words are from their READMEs. Nothing here is a real send.</p>
         </div>
       </div>
       <p class="realrule"><span class="rl">The rule is real</span>Specialists cannot send outside. A subagent or teammate is refused send-like tools, and shell lines that send. Only the orchestrator can, and its sends still go through Claude Code\u2019s normal permission prompt. It is not a sandbox: the shell check cannot follow a script or code in another language. <a href="{ctx['readme_url'](ctx['plugins']['axiom-office'])}">Office README</a></p>

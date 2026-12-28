@@ -83,10 +83,10 @@
     "axiom-coach": {
       "display": "Axiom Coach", "repo": "hermes-axiom-coach", "folder": "coach", "icon": "coach.png",
       "mechanism": "skill", "directory": true,
-      "blurb": "Skills for working a coach's desk and a self-serve plan through the open coach app's own connector, plus the three Lite calculators as written rules.",
-      "rule": "Read-only pass first, every send drafted and waiting for the coach.",
-      "entry_description": "Skills for the open coach app's connector (coach desk, self-serve plan, connect, deploy) and the Lite calculators as written rules. Skills only.",
-      "tags": ["coaching", "fitness", "skills"]
+      "blurb": "The three Lite calculators (training split, daily macro targets, cardio calorie estimate) as written rules Claude follows, with five health questions first. No account, no network, nothing saved. Results are estimates, not medical advice.",
+      "rule": "Claude asks five health questions first and stops when the answers call for a doctor.",
+      "entry_description": "The three Lite fitness calculators (training split, daily macros, cardio calories) as written step-by-step rules, with the health questions asked first. Skills only.",
+      "tags": ["fitness", "calculators", "skills"]
     },
     "axiom-coach-lite": {
       "display": "Axiom Coach Lite Tools", "repo": "hermes-axiom-coach", "folder": "lite", "icon": "lite.png",
@@ -99,7 +99,7 @@
     "axiom-office": {
       "display": "Axiom Office", "repo": "axiom-office-claude", "folder": "office", "icon": "axiom-office.png",
       "mechanism": "mod", "directory": false, "original": false, "feature": true,
-      "blurb": "A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists cannot send outside or read protected data. The front door only ever refuses; it never allows a call.",
+      "blurb": "A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists cannot send outside or read protected data. The front door only ever refuses; it never allows a call. It is not a sandbox: its shell check cannot follow a script.",
       "rule": "You talk to one agent. Specialists cannot send outside.",
       "entry_description": "A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists cannot send outside or read protected data.",
       "tags": ["agents", "teams", "guardrails", "mod"]

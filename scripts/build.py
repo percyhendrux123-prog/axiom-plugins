@@ -38,7 +38,7 @@ CTA_TEXT = "Talk to Deploy Axiom"
 PARTS_INTRO = ("Twelve plugins for Claude Code: the Axiom Office, and eleven that each have a Hermes Agent original. "
                "Each one installs on its own.")
 TAG_LEGEND = [
-    ("skill", "Instructions Claude loads when the task matches. No code runs."),
+    ("skill", "Instructions Claude loads when the task matches. The plugin runs no code of its own."),
     ("hook", "A script Claude Code runs on an event, such as before a tool call."),
     ("mod", "JavaScript that runs inside Claude Code."),
 ]
@@ -53,6 +53,15 @@ NOTES = [
     "Not affiliated with or endorsed by Anthropic.",
 ]
 FOOTER = "Deploy Axiom \u00b7 deployaxiom.com \u00b7 MIT licensed"
+LIMITS = [
+    "The Claude Code entries are not pinned. They install whatever is on each plugin repository's `main` at that moment.",
+    "The Grok Build entries are pinned. A fix on a plugin's `main` reaches them only when the pin is moved.",
+    "A listing is not an audit, and none of these plugins is a sandbox. Each plugin's README says what it does not cover.",
+    "The tests here run offline. They do not show that a repository, path or pin still exists on GitHub.",
+    "A plugin repository's own marketplace can use the same plugin name for a different folder: `axiom-coach` from "
+    "`deploy-axiom-coach` is the fuller edition with the coach app skills, and from this catalog it is the Lite rules only.",
+    "Directory status is written by hand in `data/plugins.json`.",
+]
 
 
 def install_cmd(name):
@@ -128,6 +137,10 @@ def build_readme():
         L.append(f"- {x}")
     L.append(f"\nInstall the Office, after adding the catalog below:\n\n```\n{OFFICE_INSTALL}\n```\n")
     L.append(f"[{CTA_TEXT}]({SITE}). {OFFICE_CTA_NOTE}\n")
+    L.append("## Grok Build (Terminal UI)\n")
+    L.append("See [Wave 1 parity and verification](GROK-WAVE-1.md) and [Wave 2 parity and verification](GROK-WAVE-2.md) "
+             "for the native catalog and each plugin's Grok limits. Each Grok entry is pinned to a full commit, "
+             "which can be older than that repository's `main`.\n")
     L.append("## The plugins\n")
     L.append(PARTS_INTRO + "\n")
     L.append("Add the whole catalog once, then install any part by name:\n")
@@ -148,11 +161,15 @@ def build_readme():
     L.append("## Before you install\n")
     for x in NOTES:
         L.append(f"- {x}")
+    L.append("\n## Known limits\n")
+    for x in LIMITS:
+        L.append(f"- {x}")
     L.append("\n## About this repository\n")
     L.append("This repository holds only the catalog: `.claude-plugin/marketplace.json`, which lists each plugin "
-             "from its own repository (a `git-subdir` source), and the catalog page in `docs/`. "
+             "from its own repository (a `git-subdir` source), the Grok Build catalog in `.grok-plugin/`, "
+             "and the catalog page in `docs/`. "
              "The plugins live in their own repositories. To regenerate the generated files after editing "
-             "`data/plugins.json`, run `python3 scripts/build.py`.\n")
+             "`data/plugins.json`, run `python3 scripts/build.py`. Tests: `python3 -m unittest discover`.\n")
     L.append("Fonts in `docs/fonts` are Cinzel, Geist and IBM Plex Mono, all SIL Open Font License; the licenses sit beside them. The page itself is `docs/index.html` with `docs/assets/` (plain CSS and JavaScript, no external requests).\n")
     L.append(f"{FOOTER}\n")
     (ROOT / "README.md").write_text("\n".join(L))

@@ -95,7 +95,7 @@ claude plugin install axiom-office@deploy-axiom</code></pre><button class="copy"
             <tr data-t="11.1"><td>00:11</td><td>orchestrator</td><td>run</td><td>completed</td><td class="via">run-receipts</td></tr>
           </tbody>
         </table>
-          <p class="term-note">Simulated rows, shaped like Tripwire and Run Receipts lines (those are separate plugins; the Office itself writes nothing to disk). The words are from their READMEs. Nothing here is a real send.</p>
+          <p class="term-note">Simulated rows, shaped like Tripwire and Run Receipts lines (those are separate plugins; the Office pane itself writes nothing to disk). The words are from their READMEs. Nothing here is a real send.</p>
         </div>
       </div>
       <p class="realrule"><span class="rl">The rule is real</span>Specialists cannot send outside. A subagent or teammate is refused send-like tools, and shell lines that send. Only the orchestrator can, and its sends still go through Claude Code’s normal permission prompt. It is not a sandbox: the shell check cannot follow a script or code in another language. <a href="https://github.com/percyhendrux123-prog/axiom-office-claude/blob/main/claude-plugin/office/README.md">Office README</a></p>
@@ -119,7 +119,7 @@ claude plugin install axiom-office@deploy-axiom</code></pre><button class="copy"
         <div class="cmdbox"><pre><code>claude plugin marketplace add percyhendrux123-prog/axiom-plugins</code></pre><button class="copy" type="button" hidden aria-label="Copy the catalog command">Copy</button></div>
       </div>
       <ul class="legend" aria-label="What the tags mean">
-        <li><span class="tag">skill</span><span>Instructions Claude loads when the task matches. No code runs.</span></li>
+        <li><span class="tag">skill</span><span>Instructions Claude loads when the task matches. The plugin runs no code of its own.</span></li>
         <li><span class="tag">hook</span><span>A script Claude Code runs on an event, such as before a tool call.</span></li>
         <li><span class="tag">mod</span><span>JavaScript that runs inside Claude Code.</span></li>
       </ul>
@@ -135,7 +135,7 @@ claude plugin install axiom-office@deploy-axiom</code></pre><button class="copy"
           </div>
           <h4>Axiom Office</h4>
           <p class="rule"><span class="rl">Inks in</span>You talk to one agent. Specialists cannot send outside.</p>
-          <p class="blurb">A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists cannot send outside or read protected data. The front door only ever refuses; it never allows a call.</p>
+          <p class="blurb">A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists cannot send outside or read protected data. The front door only ever refuses; it never allows a call. It is not a sandbox: its shell check cannot follow a script.</p>
           <div class="cmdbox"><pre><code>claude plugin install axiom-office@deploy-axiom</code></pre><button class="copy" type="button" hidden aria-label="Copy the install command for Axiom Office">Copy</button></div>
           <p class="hermes">Source: <a href="https://github.com/percyhendrux123-prog/axiom-office-claude">axiom-office-claude</a></p>
           <p class="links"><a href="https://github.com/percyhendrux123-prog/axiom-office-claude/tree/main/claude-plugin/office" aria-label="Axiom Office repository folder">Repository</a><a href="https://github.com/percyhendrux123-prog/axiom-office-claude/blob/main/claude-plugin/office/README.md" aria-label="Axiom Office README">README</a></p>
@@ -282,8 +282,8 @@ claude plugin install axiom-office@deploy-axiom</code></pre><button class="copy"
             <div class="who"><p class="no">No. 11</p><p class="slug">axiom-coach</p><ul class="meta"><li class="tag">skill</li><li>Directory: in review</li></ul></div>
           </div>
           <h4>Axiom Coach</h4>
-          <p class="rule"><span class="rl">Inks in</span>Read-only pass first, every send drafted and waiting for the coach.</p>
-          <p class="blurb">Skills for working a coach&#x27;s desk and a self-serve plan through the open coach app&#x27;s own connector, plus the three Lite calculators as written rules.</p>
+          <p class="rule"><span class="rl">Inks in</span>Claude asks five health questions first and stops when the answers call for a doctor.</p>
+          <p class="blurb">The three Lite calculators (training split, daily macro targets, cardio calorie estimate) as written rules Claude follows, with five health questions first. No account, no network, nothing saved. Results are estimates, not medical advice.</p>
           <div class="cmdbox"><pre><code>claude plugin install axiom-coach@deploy-axiom</code></pre><button class="copy" type="button" hidden aria-label="Copy the install command for Axiom Coach">Copy</button></div>
           <p class="hermes">Hermes Agent original: <a href="https://github.com/percyhendrux123-prog/hermes-axiom-coach">hermes-axiom-coach</a></p>
           <p class="links"><a href="https://github.com/percyhendrux123-prog/hermes-axiom-coach/tree/main/claude-plugin/coach" aria-label="Axiom Coach repository folder">Repository</a><a href="https://github.com/percyhendrux123-prog/hermes-axiom-coach/blob/main/claude-plugin/coach/README.md" aria-label="Axiom Coach README">README</a></p>

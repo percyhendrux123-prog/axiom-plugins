@@ -18,7 +18,7 @@ claude plugin install axiom-office@deploy-axiom
 
 ## Grok Build (Terminal UI)
 
-See [Wave 1 parity and verification](GROK-WAVE-1.md) and [Wave 2 parity and verification](GROK-WAVE-2.md) for the native catalog and each plugin's Grok limits. If any SHA is all zeros, this is a draft catalog: do not install from it until the public pins are filled and host verification passes.
+See [Wave 1 parity and verification](GROK-WAVE-1.md) and [Wave 2 parity and verification](GROK-WAVE-2.md) for the native catalog and each plugin's Grok limits. Each Grok entry is pinned to a full commit, which can be older than that repository's `main`.
 
 ## The plugins
 
@@ -31,13 +31,13 @@ claude plugin marketplace add percyhendrux123-prog/axiom-plugins
 claude plugin install axiom-gatekeeper@deploy-axiom
 ```
 
-Tags: **skill**: Instructions Claude loads when the task matches. No code runs. **hook**: A script Claude Code runs on an event, such as before a tool call. **mod**: JavaScript that runs inside Claude Code.
+Tags: **skill**: Instructions Claude loads when the task matches. The plugin runs no code of its own. **hook**: A script Claude Code runs on an event, such as before a tool call. **mod**: JavaScript that runs inside Claude Code.
 
 ## The Office
 
 ### Axiom Office (`axiom-office`)
 
-A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists cannot send outside or read protected data. The front door only ever refuses; it never allows a call.
+A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists cannot send outside or read protected data. The front door only ever refuses; it never allows a call. It is not a sandbox: its shell check cannot follow a script.
 
 - Mechanism: mod
 - Install from GitHub
@@ -173,7 +173,7 @@ claude plugin install axiom-agent@deploy-axiom
 
 ### Axiom Coach (`axiom-coach`)
 
-Skills for working a coach's desk and a self-serve plan through the open coach app's own connector, plus the three Lite calculators as written rules.
+The three Lite calculators (training split, daily macro targets, cardio calorie estimate) as written rules Claude follows, with five health questions first. No account, no network, nothing saved. Results are estimates, not medical advice.
 
 - Mechanism: skill
 - Directory: in review
@@ -204,9 +204,18 @@ claude plugin install axiom-coach-lite@deploy-axiom
 - Plugins with hooks, scripts or mods are not eligible for Anthropic’s plugin directory until the publisher is verified, so they install from GitHub.
 - Not affiliated with or endorsed by Anthropic.
 
+## Known limits
+
+- The Claude Code entries are not pinned. They install whatever is on each plugin repository's `main` at that moment.
+- The Grok Build entries are pinned. A fix on a plugin's `main` reaches them only when the pin is moved.
+- A listing is not an audit, and none of these plugins is a sandbox. Each plugin's README says what it does not cover.
+- The tests here run offline. They do not show that a repository, path or pin still exists on GitHub.
+- A plugin repository's own marketplace can use the same plugin name for a different folder: `axiom-coach` from `deploy-axiom-coach` is the fuller edition with the coach app skills, and from this catalog it is the Lite rules only.
+- Directory status is written by hand in `data/plugins.json`.
+
 ## About this repository
 
-This repository holds only the catalog: `.claude-plugin/marketplace.json`, which lists each plugin from its own repository (a `git-subdir` source), and the catalog page in `docs/`. The plugins live in their own repositories. To regenerate the generated files after editing `data/plugins.json`, run `python3 scripts/build.py`.
+This repository holds only the catalog: `.claude-plugin/marketplace.json`, which lists each plugin from its own repository (a `git-subdir` source), the Grok Build catalog in `.grok-plugin/`, and the catalog page in `docs/`. The plugins live in their own repositories. To regenerate the generated files after editing `data/plugins.json`, run `python3 scripts/build.py`. Tests: `python3 -m unittest discover`.
 
 Fonts in `docs/fonts` are Cinzel, Geist and IBM Plex Mono, all SIL Open Font License; the licenses sit beside them. The page itself is `docs/index.html` with `docs/assets/` (plain CSS and JavaScript, no external requests).
 
