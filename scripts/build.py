@@ -28,7 +28,7 @@ OFFICE_LEDE = ("One orchestrator, a team of specialists you can see but not talk
                "and your rules enforced as code.")
 OFFICE_LINES = [
     "Discovery: an owner interview that writes the rulebook and the settings; you apply them yourself.",
-    "One front door: you talk only to the orchestrator. Specialists cannot send outside or touch the data tier you list.",
+    "One front door: you talk only to the orchestrator. Specialists are refused tools that send, and the files you list.",
     "A pane shows every agent: state, task, time, context use, and a mark when you are wanted.",
 ]
 OFFICE_STATUS = "Version 0.1 \u00b7 free and open source \u00b7 runs in Claude Code and the Claude desktop app"

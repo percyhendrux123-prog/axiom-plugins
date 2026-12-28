@@ -117,7 +117,7 @@
     },
     {
       "name": "axiom-coach",
-      "description": "Written rules for the three Lite calculators, with the health questions first.",
+      "description": "Written rules for the three Lite calculators, with health questions before macro targets.",
       "source": {
         "source": "url",
         "url": "https://github.com/percyhendrux123-prog/hermes-axiom-coach.git",

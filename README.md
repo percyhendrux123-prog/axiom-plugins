@@ -5,7 +5,7 @@
 Version 0.1 · free and open source · runs in Claude Code and the Claude desktop app.
 
 - Discovery: an owner interview that writes the rulebook and the settings; you apply them yourself.
-- One front door: you talk only to the orchestrator. Specialists cannot send outside or touch the data tier you list.
+- One front door: you talk only to the orchestrator. Specialists are refused tools that send, and the files you list.
 - A pane shows every agent: state, task, time, context use, and a mark when you are wanted.
 
 Install the Office, after adding the catalog below:
@@ -37,7 +37,7 @@ Tags: **skill**: Instructions Claude loads when the task matches. The plugin run
 
 ### Axiom Office (`axiom-office`)
 
-A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists cannot send outside or read protected data. The front door only ever refuses; it never allows a call. It is not a sandbox: its shell check cannot follow a script.
+A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists are refused tools and shell lines that send, and files in the folders you list (none until you list some). The front door only ever refuses; it never allows a call. It is not a sandbox: its shell check cannot follow a script.
 
 - Mechanism: mod
 - Install from GitHub
@@ -173,7 +173,7 @@ claude plugin install axiom-agent@deploy-axiom
 
 ### Axiom Coach (`axiom-coach`)
 
-The three Lite calculators (training split, daily macro targets, cardio calorie estimate) as written rules Claude follows, with five health questions first. No account, no network, nothing saved. Results are estimates, not medical advice.
+The three Lite calculators (training split, daily macro targets, cardio calorie estimate) as written rules Claude follows, with five health questions before macro targets. No account, no network, nothing saved. Results are estimates, not medical advice.
 
 - Mechanism: skill
 - Directory: in review

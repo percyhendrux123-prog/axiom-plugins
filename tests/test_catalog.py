@@ -74,6 +74,13 @@ class ClaudeCatalog(unittest.TestCase):
         self.assertIn(f"{NUMBERS[originals]} plugins that each have", CATALOG["metadata"]["description"])
         self.assertIn(f"{total} plugins", (ROOT / "scripts/render_og.js").read_text(encoding="utf-8"))
 
+    def test_no_promise_is_wider_than_the_plugin_keeps(self):
+        for name in ("README.md", "docs/index.html", "data/plugins.json", ".claude-plugin/marketplace.json", ".grok-plugin/marketplace.json"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            text = text.replace("macro targets (five health questions first)", "")  # true: that is where they are asked
+            for wide in ("cannot send outside", "read protected data", "health questions first", "health questions asked first"):
+                self.assertNotIn(wide, text, name)
+
     def test_page_loads_nothing_from_elsewhere(self):
         page = Loads()
         page.feed((ROOT / "docs/index.html").read_text(encoding="utf-8"))

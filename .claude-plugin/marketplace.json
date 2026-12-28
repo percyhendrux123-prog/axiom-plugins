@@ -189,7 +189,7 @@
         "path": "claude-plugin/coach",
         "ref": "main"
       },
-      "description": "The three Lite fitness calculators (training split, daily macros, cardio calories) as written step-by-step rules, with the health questions asked first. Skills only.",
+      "description": "The three Lite fitness calculators (training split, daily macros, cardio calories) as written step-by-step rules, with health questions before macro targets. Skills only.",
       "homepage": "https://github.com/percyhendrux123-prog/hermes-axiom-coach",
       "license": "MIT",
       "category": "fitness",
@@ -227,7 +227,7 @@
         "path": "claude-plugin/office",
         "ref": "main"
       },
-      "description": "A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists cannot send outside or read protected data.",
+      "description": "A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists are refused tools and shell lines that send, and files in the folders you list (none until you list some).",
       "homepage": "https://github.com/percyhendrux123-prog/axiom-office-claude",
       "license": "MIT",
       "category": "the-office",
