@@ -5,7 +5,7 @@
 Version 0.1 · free and open source · runs in Claude Code and the Claude desktop app.
 
 - Discovery: an owner interview that writes the rulebook and the settings; you apply them yourself.
-- One front door: you talk only to the orchestrator. Specialists are refused tools that send, and the files you list.
+- One front door: you talk only to the orchestrator. A specialist's call that matches the send list, or names a file you list, is refused.
 - A pane shows every agent: state, task, time, context use, and a mark when you are wanted.
 
 Install the Office, after adding the catalog below:
@@ -37,7 +37,7 @@ Tags: **skill**: Instructions Claude loads when the task matches. The plugin run
 
 ### Axiom Office (`axiom-office`)
 
-A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists are refused tools and shell lines that send, and files in the folders you list (none until you list some). The front door only ever refuses; it never allows a call. It is not a sandbox: its shell check cannot follow a script.
+A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and a specialist's call is refused when it matches the send list (tool names such as send, post or email, and shell lines such as imsg or curl with data) or names a file in a folder you list (none until you list some). The front door only ever refuses; it never allows a call. It is not a sandbox: a send under another name, a script and an ordinary web fetch are not caught.
 
 - Mechanism: mod
 - Install from GitHub
@@ -208,6 +208,7 @@ claude plugin install axiom-coach-lite@deploy-axiom
 
 - The Claude Code entries are not pinned. They install whatever is on each plugin repository's `main` at that moment.
 - The Grok Build entries are pinned. A fix on a plugin's `main` reaches them only when the pin is moved.
+- The pinned Axiom Coach package for Grok still says in its own description that the health questions come first. Its rules ask them before macro targets only.
 - A listing is not an audit, and none of these plugins is a sandbox. Each plugin's README says what it does not cover.
 - The tests here run offline. They do not show that a repository, path or pin still exists on GitHub.
 - A plugin repository's own marketplace can use the same plugin name for a different folder: `axiom-coach` from `deploy-axiom-coach` is the fuller edition with the coach app skills, and from this catalog it is the Lite rules only.

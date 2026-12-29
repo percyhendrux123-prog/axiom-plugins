@@ -327,7 +327,7 @@ def build_page(ctx):
           <p class="term-note">Simulated rows, shaped like Tripwire and Run Receipts lines (those are separate plugins; the Office pane itself writes nothing to disk). The words are from their READMEs. Nothing here is a real send.</p>
         </div>
       </div>
-      <p class="realrule"><span class="rl">The rule is real</span>What a specialist is refused: send-like tools, shell lines that send, and files in the folders you list (none until you list some). Only the orchestrator can, and its sends still go through Claude Code\u2019s normal permission prompt. It is not a sandbox: the shell check cannot follow a script or code in another language. <a href="{ctx['readme_url'](ctx['plugins']['axiom-office'])}">Office README</a></p>
+      <p class="realrule"><span class="rl">The rule is real</span>A specialist\u2019s call is refused when its tool name or shell line matches the send list, or when it names a file in a folder you list (none until you list some). Sending is left to the orchestrator, and its sends still go through Claude Code\u2019s normal permission prompt. It is not a sandbox: the shell check cannot follow a script or code in another language. <a href="{ctx['readme_url'](ctx['plugins']['axiom-office'])}">Office README</a></p>
       <ul class="three">
 {three}
       </ul>

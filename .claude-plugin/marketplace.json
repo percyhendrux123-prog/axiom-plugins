@@ -227,7 +227,7 @@
         "path": "claude-plugin/office",
         "ref": "main"
       },
-      "description": "A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and specialists are refused tools and shell lines that send, and files in the folders you list (none until you list some).",
+      "description": "A pane that shows the orchestrator and every subagent or teammate (state, task, time, context, and when you are wanted), plus one front door: you talk only to the orchestrator, and a specialist's call is refused when it matches the send list (tool names such as send, post or email, and shell lines such as imsg or curl with data) or names a file in a folder you list (none until you list some).",
       "homepage": "https://github.com/percyhendrux123-prog/axiom-office-claude",
       "license": "MIT",
       "category": "the-office",

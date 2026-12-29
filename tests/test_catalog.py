@@ -78,7 +78,7 @@ class ClaudeCatalog(unittest.TestCase):
         for name in ("README.md", "docs/index.html", "data/plugins.json", ".claude-plugin/marketplace.json", ".grok-plugin/marketplace.json"):
             text = (ROOT / name).read_text(encoding="utf-8")
             text = text.replace("macro targets (five health questions first)", "")  # true: that is where they are asked
-            for wide in ("cannot send outside", "read protected data", "health questions first", "health questions asked first"):
+            for wide in ("cannot send outside", "tools that send", "lines that send", "read protected data", "health questions first", "health questions asked first"):
                 self.assertNotIn(wide, text, name)
 
     def test_page_loads_nothing_from_elsewhere(self):
