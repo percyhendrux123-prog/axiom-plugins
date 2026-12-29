@@ -208,7 +208,6 @@ claude plugin install axiom-coach-lite@deploy-axiom
 
 - The Claude Code entries are not pinned. They install whatever is on each plugin repository's `main` at that moment.
 - The Grok Build entries are pinned. A fix on a plugin's `main` reaches them only when the pin is moved.
-- The pinned Axiom Coach package for Grok still says in its own description that the health questions come first. Its rules ask them before macro targets only.
 - A listing is not an audit, and none of these plugins is a sandbox. Each plugin's README says what it does not cover.
 - The tests here run offline. They do not show that a repository, path or pin still exists on GitHub.
 - A plugin repository's own marketplace can use the same plugin name for a different folder: `axiom-coach` from `deploy-axiom-coach` is the fuller edition with the coach app skills, and from this catalog it is the Lite rules only.
