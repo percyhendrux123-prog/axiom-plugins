@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Assemble docs/assets/caduceus.js: the panel's engine, copied verbatim, plus this page's glue.
 
-Source of the engine: ~/dev/axiom-panel/index.html (same code as the hermes-axioma desktop
-plugin). Run again only if the engine changes there. The page glue is the GLUE string below.
+Source of the engine: the Axiom panel's index.html, which is not in this repository (same code as
+the hermes-axioma desktop plugin). Run again only if the engine changes there:
+python3 scripts/port_caduceus.py /path/to/index.html. The page glue is the GLUE string below.
 """
 import sys
 from pathlib import Path
 
-PANEL = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "dev/axiom-panel/index.html")
+PANEL = Path(sys.argv[1])
 OUT = Path(__file__).resolve().parent.parent / "docs/assets/caduceus.js"
 
 HDR = '''/* The braille caduceus. The drawing engine below is ported without change from the
